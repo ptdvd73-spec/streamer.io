@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -42,6 +42,19 @@ jobs:
           npx cap init "Streamer.io Tycoon ${{ matrix.edition }}" io.streamer.tycoon.${{ matrix.edition }} --web-dir www
           npx cap add android
           sed -i 's/<activity /<activity android:screenOrientation="landscape" /' android/app/src/main/AndroidManifest.xml
+          cat >> android/app/build.gradle <<'EOF'
+
+          configurations.all {
+              resolutionStrategy {
+                  eachDependency { details ->
+                      if (details.requested.group == 'org.jetbrains.kotlin') {
+                          details.useVersion '1.8.22'
+                          details.because 'All Kotlin libraries must use the same stdlib version'
+                      }
+                  }
+              }
+          }
+          EOF
           mkdir -p android/app/src/main/java/io/streamer/tycoon/${{ matrix.edition }}
           cat > android/app/src/main/java/io/streamer/tycoon/${{ matrix.edition }}/MainActivity.java <<'EOF'
           package io.streamer.tycoon.${{ matrix.edition }};
