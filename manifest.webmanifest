@@ -1,0 +1,33 @@
+{
+  "name": "Streamer.io Tycoon",
+  "short_name": "Streamer.io",
+  "description": "Diventa lo streamer più grande del mondo: dalla cameretta al miliardo di iscritti.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#14081f",
+  "theme_color": "#ff5fa8",
+  "lang": "it",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
