@@ -1,6 +1,9 @@
 name: Crea le app Android (APK)
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
